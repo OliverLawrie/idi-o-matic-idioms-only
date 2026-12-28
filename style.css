@@ -64,3 +64,10 @@ nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}nav button{font-s
 main{flex:1;min-height:0}
 @media(min-width:800px){nav{position:fixed;top:16px;right:16px;flex-direction:column;gap:10px}}
 .lit{font-size:1.15em}
+/* idioms mark 2: smaller headings, more breathing room */
+h1{font-size:.95rem;padding:6px}
+#screen .big.title{font-size:clamp(.75rem,1.9vh,.95rem);margin:6px 0}
+#screen .rule:not(.line){font-size:clamp(1.2rem,2.6vh,1.45rem);line-height:1.35;margin:14px 6px}
+.help{font-size:.8em;margin:10px 0}
+#screen{line-height:1.35}.cat{margin:8px 0}.opt{margin:10px 0}
+#screen .lit{margin:12px 0}

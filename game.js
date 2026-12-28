@@ -14,6 +14,8 @@ function audio(){ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac
 function el(tag,text="",cls=""){const e=document.createElement(tag);e.textContent=text;e.className=cls;scr.append(e);return e}
 const clean=s=>s.toLowerCase().replace(/^the /,"").replace(/[^a-z0-9]/g,"");
 function squash(p){const s=p.replace(/[aeiou\s]/g,""),sizes=[5,2,4,3,6];let out=[],i=0,n=0;while(i<s.length){const k=sizes[n++%5];out.push(s.slice(i,i+k));i+=k}return out.join(" ")}
+const FLAG={German:"🇩🇪",Japanese:"🇯🇵",French:"🇫🇷",Italian:"🇮🇹",Russian:"🇷🇺",Spanish:"🇪🇸",Polish:"🇵🇱","Mandarin Chinese":"🇨🇳",Swedish:"🇸🇪",Korean:"🇰🇷",Portuguese:"🇵🇹",Dutch:"🇳🇱",Greek:"🇬🇷",Norwegian:"🇳🇴"};
+const icon=i=>i<3?FLAG[set.m[i][0]]||"🌍":i===3?"🏛️":"🇬🇧";
 function question(i){
 if(i<3){const[l,orig,text,...o]=set.m[i];return{lang:l,orig,text,help:"What does it really mean?",a:o[0],o,h:"One wrong answer removed."}}
 if(i===3){const[text,a,h]=set.latin;return{cat:"ENGLISH IDIOM IN LATIN",text,help:"Which English idiom is this?",a,h}}
@@ -27,17 +29,17 @@ const OOPS=["Lost in translation!","Linguistically challenged.","A grammatical c
 const RANKS=["Professional Shrugger","Phrasebook Hostage","Menu Pointer","Loud-and-Slow English Speaker","Gesture Interpretive Dancer","Confident Holiday Bluffer","Syllable Wrangler","Idiom Whisperer","Prolific Polyglot","Walking Rosetta Stone","Supreme Overlord of Babel"];
 function rows(d){const x=SETS[dates[d]],[w,,full,m]=x.swap;return[...x.m.map(r=>[r[1],r[2],r[3]]),[x.latin[0],x.latin[1],x.latin[1]],[w,full,m]].map(r=>r.map(shown))}
 function card(d,i,head){const[o,t,a]=rows(d)[i],c=el("div","","card");[head,"ORIGINAL: "+o,"TRANSLATION: "+t,(i===4?"MEANING: ":"ANSWER: ")+a].forEach(s=>{const p=document.createElement("p");p.textContent=s;c.append(p)})}
-function title(i){const h=el("p","","big");
+function title(i){const h=el("p","","big title");
 if(i===3){const s=document.createElement("s");s.textContent="Greek";h.append("It’s all ",s," Latin to me")}else h.textContent=["What on earth does that mean?","Say what now?","Come again?","","One word wrong"][i]}
 function intro(){const i=S.res.length;scr.innerHTML="";bar.style.width=0;
-el("p","ROUND "+(i+1));title(i);el("div",GAMES[i][1],"icon");
+el("p","ROUND "+(i+1));title(i);el("div",icon(i),"icon");
 el("p",i<3?`Which answer is the meaning of this ${set.m[i][0]} idiom translated into English?`:i===3?"A famous English idiom has turned into Latin. Can you turn it back?":"The machine has swapped one word in an English idiom. Type the word that should be there.","rule");
 go.disabled=false;go.textContent="PLAY ROUND";next=ask}
 function dist(a,b){let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c}return p[b.length]}
 function ask(){
 const i=S.res.length,q=question(i);scr.innerHTML="";go.disabled=true;bar.style.width="100%";
 if(!S.start){S.start=Date.now();put(KEY,S)}
-title(i);scr.lastChild.classList.add("mini");el("div",GAMES[i][1],"icon"+(i<3?" march":""));el("div",i<3?"ORIGINATES FROM "+q.lang.toUpperCase():q.cat,"cat");if(i<3){el("p",q.orig,"big");el("p","“"+q.text+"”","lit")}else el("p",strip(q.text),"big");el("div",q.help);
+title(i);scr.lastChild.classList.add("mini");el("div",icon(i),"icon"+(i<3?" march":""));el("div",i<3?"ORIGINATES FROM "+q.lang.toUpperCase():q.cat,"cat");if(i<3){el("p",q.orig,"big");el("p","“"+q.text+"”","lit")}else el("p",strip(q.text),"big");el("div",q.help,"help");
 const msg=document.createElement("p");
 const miss=()=>{tone(110,0,.3,"sawtooth");const c=$("#crt");c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake")};
 function finish(ok){
@@ -70,7 +72,8 @@ const show=()=>{scr.innerHTML="";el("p",`${total} / 5500 POINTS (${Math.round(to
 if(DEV)el("p",`DEMO ONLY: ahead of ${Math.round(total/5500*99)}% of players (made-up figure)`,"cat");
 if(fee)el("p",`Scored ${won}, hints cost ${fee}`);
 const text=`🕹️ The Idi-o-matic ${date}\nMy rank: ${rank}\n${S.res.map(r=>({gold:"🟡",green:"🟢",amber:"🟠",red:"🔴"})[r.c]).join("")}\n${total}/5500 points (${Math.round(total/55)}%)\nPlay here:`;
-const b=el("button","📋 COPY MY RESULTS");b.onclick=async()=>{try{await navigator.clipboard.writeText(text+"\n"+location.href.split("?")[0]);b.textContent="COPIED! NOW PASTE IT"}catch(e){b.textContent=text}};
+const b=el("button","SHARE RESULTS");b.onclick=async()=>{const full=text+" "+location.href.split("?")[0];
+try{if(navigator.share)await navigator.share({text:full});else{await navigator.clipboard.writeText(full);b.textContent="COPIED! NOW PASTE IT"}}catch(e){if(e.name!=="AbortError")b.textContent=full}};
 S.res.forEach((r,i)=>card(day_,i,`ROUND ${i+1}: +${r.coins}`))};
 if(!first)return show();
 scr.innerHTML="";el("p","ANALYSING YOUR FLUENCY...");const p=el("p","","big");let n=0,gap=70;
@@ -83,20 +86,16 @@ let waits=[],next;
 const stop=()=>{waits.forEach(clearTimeout);waits=[]},later=(f,ms)=>waits.push(setTimeout(f,ms));
 function boot(){stop();scr.innerHTML="";el("p","⏻","icon");el("p","PRESS POWER ON","big");go.disabled=false;go.textContent="POWER ON";next=glitch}
 const BABEL={sense:["sentido","Sinn","意味"],language:["langue","idioma","язык"],broken:["cassé","kaputt","rotto"],translations:["traducciones","翻訳","Übersetzungen"],points:["puntos","Punkte","punti"],polyglot:["políglota","poliglotta","πολύγλωσσος"],translation:["traduction","번역","traducción"]};
-function babble(p,t){const parts=t.split(/\b/);let n=0;const tick=()=>{p.textContent=parts.map((w,k)=>BABEL[w]&&(n+k)%4?BABEL[w][(n+k)%4-1]:w).join("");n++;later(tick,900)};tick()}
+function babble(p,t){const parts=t.split(/\b/);let n=0;const tick=()=>{p.textContent=parts.map((w,k)=>BABEL[w]&&(n+k)%4?BABEL[w][(n+k)%4-1]:w).join("");n++;later(tick,2200)};tick()}
 function about(){stop();scr.innerHTML="";go.disabled=false;go.textContent="PROCEED";next=intro;
 ["The Idi-o-matic 5000 was built to make sense of every language.","Then someone spilt their Kool-Aid on it, and now it’s broken.","You have 25 seconds to make sense of the incorrect translations.","The faster you answer, the more points you win.","So are you a polyglot, or just lost in translation?"].forEach((t,i)=>later(()=>{babble(el("p","","line rule"),t);tone(600,0,.04)},i*1200))}
 function glitch(){stop();scr.innerHTML="";go.disabled=false;go.textContent="SKIP";next=about;[110,165,220,330,440,660,880].forEach((f,k)=>tone(f,k*.13,.2,"sawtooth"));[1200,900,1500].forEach((f,k)=>tone(f,1.1+k*.15,.08));
 const lines=["TRANSLATION SYSTEM COMPROMISED","PLEASE PROCEED WITH CAUTION","INITIALISING..."];
 const alien=["ERREUR","SISTEMA","ACHTUNG","翻訳","ПРИВЕТ","AVANTI","CUIDADO","SPRACHE","ΓΛΩΣΣΑ","번역","LINGUA","VOORZICHTIG"];
 lines.forEach((line,l)=>later(()=>{const p=el("p","","big");const words=line.split(" ");let n=0;
-const flick=()=>{p.textContent=words.map((w,k)=>n>6+k*3?w:alien[Math.random()*alien.length|0]).join(" ");tone(150+Math.random()*500,0,.03);if(n++<7+words.length*3)later(flick,110)};flick()},l*1500));
-later(()=>{about()},6000)}
+const flick=()=>{p.textContent=words.map((w,k)=>n>6+k*3?w:alien[Math.random()*alien.length|0]).join(" ");tone(150+Math.random()*500,0,.03);if(n++<7+words.length*3)later(flick,260)};flick()},l*1500));
+later(()=>{about()},8000)}
 go.onclick=()=>{stop();audio();tone(440,0,.08);next()};
-const stick=$(".stick");let held=false;
-stick.onpointerdown=e=>{held=true;stick.setPointerCapture(e.pointerId)};
-stick.onpointermove=e=>{if(!held)return;const r=stick.getBoundingClientRect(),lim=v=>Math.max(-14,Math.min(14,v));stick.firstChild.style.translate=`${lim(e.clientX-r.x-r.width/2)}px ${lim(e.clientY-r.y-r.height/2)/2}px`};
-stick.onpointerup=stick.onpointercancel=()=>{held=false;stick.firstChild.style.translate=""};
 const theme=d=>{document.body.classList.toggle("day",d);$("#mode").textContent=d?"NIGHT MODE":"DAY MODE";put("idmI-day",d?1:0)};
 theme(!!get("idmI-day",0));$("#mode").onclick=()=>theme(!document.body.classList.contains("day"));
 $("#old").onclick=archive;
@@ -104,3 +103,10 @@ $("#snd").onclick=e=>{muted=!muted;e.target.textContent=muted?"SOUND OFF":"SOUND
 $("#replay").hidden=!DEV;
 $("#replay").onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
 hud();if(S.done)results();else if(S.start)ask();else if(S.res.length)intro();else boot();
+
+// now and then, one word slips into another language (never in questions or answers)
+const SLIP={the:"le",what:"qué",which:"welche",idiom:"modismo",meaning:"Bedeutung",answer:"réponse",round:"ronda",english:"anglais",word:"parola",language:"Sprache",your:"tu",type:"escribe",points:"punti",rank:"rang",machine:"máquina",famous:"célèbre",correct:"corretto"};
+setInterval(()=>{const hits=[];for(const root of [scr,$("h1")]){const w=document.createTreeWalker(root,4);let t;while(t=w.nextNode())if(!t.parentElement.closest(".line,.opt,.lit,.ans,.card,.cat,.big:not(.title),s"))for(const m of t.nodeValue.matchAll(/[A-Za-z]+/g))if(SLIP[m[0].toLowerCase()])hits.push([t,m])}
+if(!hits.length)return;const[t,m]=hits[Math.random()*hits.length|0],old=t.nodeValue,sw=SLIP[m[0].toLowerCase()];
+const now=old.slice(0,m.index)+(m[0]===m[0].toUpperCase()?sw.toUpperCase():sw)+old.slice(m.index+m[0].length);
+t.nodeValue=now;setTimeout(()=>{if(t.nodeValue===now)t.nodeValue=old},1800)},7000);
