@@ -1,0 +1,66 @@
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(#2b1650,#07030f);color:#d8fff8;font:1.35rem/1.15 VT323,monospace;min-height:100vh;display:grid;place-items:center;padding:8px}
+main{width:min(100%,460px);background:linear-gradient(90deg,#7a0f4c,#c2196f 12%,#35105c 13%,#35105c 87%,#c2196f 88%,#7a0f4c);border-radius:26px 26px 8px 8px;padding:12px 20px;text-align:center;box-shadow:0 20px 50px #000}
+h1{margin:0 0 10px;padding:14px 4px;background:#ffd23f;color:#b0105f;font:1.1rem 'Press Start 2P',monospace;border-radius:10px;box-shadow:0 0 25px #ffd23f99}
+.bezel{background:#0a0a0f;padding:14px;border-radius:18px}
+#crt{position:relative;background:radial-gradient(#10324a,#03101a);border-radius:30px/22px;padding:12px;min-height:390px;overflow:hidden;text-shadow:0 0 2px currentColor,0 0 9px currentColor,1px 0 #ff004c66,-1px 0 #00e5ff66}
+#crt::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(#0000 0 2px,#0006 3px 4px);box-shadow:inset 0 0 60px #000;animation:flick .15s infinite}
+@keyframes flick{50%{opacity:.92}}
+#hud{display:flex;justify-content:space-between}#lamps b{margin-left:4px;color:#345}
+#bar{height:10px;border:1px solid #6ff;margin:6px 0}#bar i{display:block;height:100%;width:0}
+.big{font:1rem/1.6 'Press Start 2P',monospace;color:#ffe66d}.icon{font-size:2.6rem;margin:4px}
+button,input{font:1.3rem VT323,monospace}
+button{border:0;cursor:pointer;background:#ffd23f;color:#190933;border-radius:30px;padding:8px 14px;margin:4px;box-shadow:0 5px #8a5a00}
+button:active{transform:translateY(4px);box-shadow:0 1px #8a5a00}button:disabled{opacity:.4}
+input{width:100%;background:#000;color:#6f6;border:2px solid #6f6;padding:8px;text-align:center}
+.opt{display:block;width:100%}
+.deck{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;background:#1b1230;border-radius:12px;padding:14px 4px;margin-top:10px}
+#go{background:#ff2e4d;color:#fff;box-shadow:0 6px #8b0018}#old,#snd{font-size:1rem}
+.stick{width:34px;height:34px;border-radius:50%;background:#000;position:relative}.stick i{position:absolute;width:26px;height:26px;border-radius:50%;background:#2ee6ff;left:4px;top:-12px;box-shadow:0 14px 0 -9px #aaa}
+.slot{padding:14px;font-size:1rem;color:#ffd23f}
+.shake{animation:shake .3s}@keyframes shake{25%{translate:-5px}75%{translate:5px}}
+.win{font:1.5rem 'Press Start 2P',monospace;animation:win .5s steps(4)}@keyframes win{0%{scale:.2}60%{scale:1.4}}
+.bit{position:absolute;left:50%;top:45%;animation:burst .9s ease-out forwards}@keyframes burst{to{translate:var(--x) var(--y);opacity:0}}
+.march{animation:march 2s steps(6) infinite alternate}@keyframes march{from{translate:-70px}to{translate:70px}}
+.coin{position:fixed;top:-30px;animation:fall 1.4s ease-in forwards}@keyframes fall{to{translate:0 105vh}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+/* mark 4: higher contrast */
+body{color:#fff;font-size:1.45rem}
+#crt{background:#020a12;text-shadow:0 0 3px currentColor}
+#crt::after{background:repeating-linear-gradient(#0000 0 3px,#0003 3px 4px);box-shadow:inset 0 0 35px #000;animation:none}
+.big{color:#fff200}.cat{color:#3ff;border:2px solid;display:inline-block;padding:2px 10px}
+#old,#snd,#replay{font-size:1.1rem}#replay{background:#3ff}
+.boot{text-align:left;white-space:pre-line}
+/* mark 5: arcade room */
+body{background:radial-gradient(circle at 10% 20%,#ff8a0055,transparent 30%),radial-gradient(circle at 90% 35%,#00ffc855,transparent 30%),linear-gradient(#0000 72%,#000a 72%),repeating-conic-gradient(#0d5c63 0 25%,#083d46 0 50%) 0 0/70px 70px;background-attachment:fixed}
+main{width:min(100%,540px);border:3px solid #ff66b3}
+#screen{text-align:center;min-height:430px}.line{animation:in 1s}@keyframes in{from{opacity:0}}
+.card{border:2px solid #3ff;border-radius:10px;margin:22px 0;padding:8px}.card p{margin:12px 0}
+.stick{touch-action:none;cursor:grab;width:52px;height:52px}.stick i{left:13px;top:0}
+#coin{display:block;margin:12px auto;background:#111;color:#ffd23f;border:3px solid #ffd23f;border-radius:10px;box-shadow:0 0 16px #ffd23f}
+#coin i{display:block;width:10px;height:42px;margin:4px auto;background:#000;border:3px solid #ccc;border-radius:5px}
+#coin.drop i{animation:in .2s 3}
+/* mark 6: fits one screen */
+body{height:100vh;height:100dvh;min-height:0;overflow:hidden;padding:4px;display:flex;justify-content:center;align-items:center}
+main{display:flex;flex-direction:column;height:100%;max-height:920px;padding:6px 10px}
+h1{padding:8px;margin:0 0 6px}.bezel{flex:1;min-height:0;display:flex;padding:7px}
+#crt{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;padding:10px}
+#screen{flex:1;min-height:0;overflow-y:auto;margin:0;font-size:clamp(1.3rem,3.2vh,1.8rem)}
+.deck{padding:8px 2px 6px;margin-top:6px;gap:4px}.deck button{margin:2px;padding:6px 10px}
+#old,#snd,#replay,#mode{font-size:1rem}.stick{width:38px;height:38px}.stick i{left:6px;top:-8px}
+#coin{margin:0;font-size:1rem;display:flex;align-items:center;gap:6px}#coin i{width:8px;height:28px;margin:0}
+.rule{font-size:clamp(1.5rem,3.7vh,2.1rem)}.mini{font-size:.75rem}.icon{margin:0;font-size:2rem}
+#screen .big{font-size:clamp(1rem,3vh,1.45rem);color:#fff200}
+.opt,#screen input{font-size:1.6rem;padding:10px}.opt{background:#3ff;box-shadow:0 5px #077}
+#screen input{color:#3ff;border-color:#3ff}.ans{color:#3ff;font-size:2.2rem}.eq{font-size:2rem}
+s{text-decoration:none;position:relative;display:inline-block}
+s::after{content:"";position:absolute;inset:-6px -2px;background:linear-gradient(to top right,#0000 46%,#ff2e4d 47% 53%,#0000 54%),linear-gradient(to bottom right,#0000 46%,#ff2e4d 47% 53%,#0000 54%)}
+#screen .rank{font-size:clamp(1.6rem,5vh,2.6rem);line-height:1.5}
+body.day{background:linear-gradient(#0000 72%,#0002 72%),repeating-conic-gradient(#ffe3a8 0 25%,#ffd27f 0 50%) 0 0/70px 70px;color:#14082b}
+.day .bezel{background:#444}.day #crt{background:#f4fff8;color:#10202a;text-shadow:none}.day #crt::after{opacity:.25;box-shadow:none}
+.day #screen .big{color:#8a0050}.day .ans,.day .cat,.day #screen input{color:#005a70;border-color:#005a70}.day #screen input{background:#fff}.day #bar{border-color:#333}
+/* mark 7: settings sit outside the cabinet */
+body{flex-direction:column;gap:4px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}nav button{font-size:1rem;margin:0 0 4px;padding:4px 10px}
+main{flex:1;min-height:0}
+@media(min-width:800px){nav{position:fixed;top:16px;right:16px;flex-direction:column;gap:10px}}
+.lit{font-size:1.15em}
