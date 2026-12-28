@@ -109,4 +109,4 @@ const SLIP={the:"le",what:"qué",which:"welche",idiom:"modismo",meaning:"Bedeutu
 setInterval(()=>{const hits=[];for(const root of [scr,$("h1")]){const w=document.createTreeWalker(root,4);let t;while(t=w.nextNode())if(!t.parentElement.closest(".line,.opt,.lit,.ans,.card,.cat,.big:not(.title),s"))for(const m of t.nodeValue.matchAll(/[A-Za-z]+/g))if(SLIP[m[0].toLowerCase()])hits.push([t,m])}
 if(!hits.length)return;const[t,m]=hits[Math.random()*hits.length|0],old=t.nodeValue,sw=SLIP[m[0].toLowerCase()];
 const now=old.slice(0,m.index)+(m[0]===m[0].toUpperCase()?sw.toUpperCase():sw)+old.slice(m.index+m[0].length);
-t.nodeValue=now;setTimeout(()=>{if(t.nodeValue===now)t.nodeValue=old},1800)},7000);
+t.nodeValue=now;setTimeout(()=>{if(t.nodeValue===now)t.nodeValue=old},1800)},25000);

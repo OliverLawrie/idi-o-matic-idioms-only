@@ -71,3 +71,14 @@ h1{font-size:.95rem;padding:6px}
 .help{font-size:.8em;margin:10px 0}
 #screen{line-height:1.35}.cat{margin:8px 0}.opt{margin:10px 0}
 #screen .lit{margin:12px 0}
+/* idioms mark 3: bigger, clearer questions and answers */
+#screen{font-size:clamp(1.45rem,3.5vh,1.95rem)}
+#screen .big:not(.title){font-size:clamp(1.15rem,3.4vh,1.65rem);line-height:1.5}
+#screen .lit{font-size:1.2em;color:#fff}
+#screen .opt,#screen input{font-size:clamp(1.6rem,3.8vh,2.1rem);line-height:1.1;padding:11px}
+#screen .ans{font-size:2.5rem}
+.help{font-size:.9em}
+#crt{text-shadow:0 0 1px currentColor}
+#crt::after{opacity:.5}
+.day #screen .lit{color:#10202a}
+.day #crt{text-shadow:none}.day #crt::after{opacity:.15}
